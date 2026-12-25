@@ -20,3 +20,21 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  # Builds the image that README describes, starts it, and asks it for the page, the Python runtime and the study data.
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t agentic-debugging .
+      - run: docker run -d --name app -p 8080:8080 -v data:/data -e RESEARCHER_KEY=ci-only agentic-debugging
+      - run: curl --fail --silent --show-error --retry 20 --retry-delay 1 --retry-all-errors http://localhost:8080/api/health
+      - run: curl --fail --silent --show-error http://localhost:8080/ | grep '<div id="root">'
+      - run: curl --fail --silent --show-error --head http://localhost:8080/py/pyodide.asm.wasm | grep -i 'content-type. application/wasm'
+      - name: Study data needs the key
+        run: |
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:8080/api/dataset)" = 401
+          curl --fail --silent --show-error -H 'Authorization: Bearer ci-only' http://localhost:8080/api/dataset | grep '"observations":\[\]'
+      - name: Log of the server
+        if: always()
+        run: docker logs app
