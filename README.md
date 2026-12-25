@@ -66,7 +66,8 @@ To use Claude, copy `.env.example` to `.env`, add your API key and start the ser
 
 | Where | Agent | Study data |
 | --- | --- | --- |
-| **GitHub Pages** (set up in this repository) | Repair engine | Stays in each browser. Export and merge the files on the Outcomes page |
+| **GitHub Pages** (every push to `main` publishes it) | Repair engine | Stays in each browser. Export and merge the files on the Outcomes page |
+| **An artifact on claude.ai** (the content of `web/dist`) | Repair engine and Claude, on the viewer's own Claude account | With the page, only for its owner and editors. Other people's results stay in their browser |
 | **Your own server** (Docker) | Repair engine and Claude | One shared SQLite database |
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ProgrammingWithHT/agentic-ai-debugging-framework)

@@ -1,4 +1,4 @@
-import type { Condition, DebugRun, FrameworkConfig, RunSnapshot } from '@aadf/core';
+import { passCount, type Condition, type DebugRun, type FrameworkConfig, type RunSnapshot } from '@aadf/core';
 import { Ban, Check, CheckCheck, CircleHelp, Lock, LockOpen, Pencil, Play, RotateCcw, Search, Square, Undo2, X } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { SandboxState } from '../sandbox/workerSandbox';
@@ -53,7 +53,6 @@ export interface TurnPanelProps {
   onFallback?(): void;
 }
 
-const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
 export function TurnPanel({ run, snapshot, python, config, condition, onOpen, idle, finished, onFallback }: TurnPanelProps) {
   const top = useRef<HTMLDivElement>(null);
@@ -198,7 +197,7 @@ export function TurnPanel({ run, snapshot, python, config, condition, onOpen, id
         : checks?.syntax.length
           ? `${checks.syntax[0]!.path} does not compile: ${checks.syntax[0]!.message}, line ${checks.syntax[0]!.line}.`
           : total
-            ? `${passed} of ${plural(total, 'check')} ${total === 1 && passed === 1 ? 'passes' : 'pass'}.`
+            ? `${passCount(passed, total)}.`
             : 'There are no checks to run.';
       const finish = (
         <button type="button" className="button is-main" disabled={snapshot.checking} onClick={() => run.answer('review', 'finish')}>

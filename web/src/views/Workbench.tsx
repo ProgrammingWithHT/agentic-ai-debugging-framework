@@ -9,6 +9,7 @@ import {
   emptyFeedback,
   learnRun,
   mean,
+  passCount,
   rawTlx,
   taskById,
   type DebugTask,
@@ -152,7 +153,7 @@ export function Workbench({ claude }: { claude: LlmClient | null }) {
       <h3>{{ solved: 'Solved', unsolved: 'Not solved', escalated: 'Closed unsolved' }[outcome.status]}</h3>
       {outcome.hiddenTotal ? (
         <p>
-          {outcome.hiddenPassed} of {outcome.hiddenTotal} hidden checks pass. These test what the visible checks leave out.
+          {passCount(outcome.hiddenPassed, outcome.hiddenTotal, 'hidden check')}. Hidden checks test what the visible checks leave out.
         </p>
       ) : null}
       <dl className="facts">

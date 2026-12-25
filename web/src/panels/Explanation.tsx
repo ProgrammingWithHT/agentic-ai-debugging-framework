@@ -1,4 +1,4 @@
-import { type FrameworkConfig, type RunSnapshot, showAgainst } from '@aadf/core';
+import { type FrameworkConfig, type RunSnapshot, passCount, showAgainst } from '@aadf/core';
 
 /**
  * Structured explanation: what, why, evidence, doubts, other options. Never the raw
@@ -33,7 +33,7 @@ export function Explanation({ run, config, onOpen }: { run: RunSnapshot; config:
           {doubts.length
             ? list(doubts)
             : verdict?.report.tests.length
-              ? `Tried on a copy: ${passed} of ${verdict.report.tests.length} checks pass.`
+              ? `Tried on a copy: ${passCount(passed, verdict.report.tests.length)}.`
               : 'There are no checks to try it on.'}
         </dd>
       </dl>

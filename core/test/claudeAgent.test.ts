@@ -57,9 +57,30 @@ describe('Claude as the Agentic Debugging Core', () => {
   });
 
   it('hands over when the model proposes nothing', async () => {
-    const { client } = fake(async () => {});
+    const { client, prompts } = fake(async () => {});
     const { asked } = await play('dep-a', { review: ['finish'] }, { agent: new ClaudeAgent(client) });
     expect(asked).toEqual([{ kind: 'review', because: 'no-proposal' }]);
+    expect(prompts).toHaveLength(1);
+  });
+
+  it('asks once more when the model tried a fix but stopped before handing it in', async () => {
+    let run = 0;
+    const { client, prompts } = fake(async (call) => {
+      if (run++) await call('propose_fix', FIX);
+      else await call('try_fix', { edits: FIX.edits });
+    });
+    const { outcome } = await play('dep-a', { review: ['finish'] }, { agent: new ClaudeAgent(client) });
+    expect(outcome).toMatchObject({ status: 'solved' });
+    expect(prompts).toHaveLength(3);
+    expect(prompts[1]).toContain('"passed":3,"total":3');
+    expect(prompts[1]).toContain('collections.abc');
+  });
+
+  it('asks no more than once more', async () => {
+    const { client, prompts } = fake(async (call) => void (await call('read_file', { path: 'app/settings.py' })));
+    const { asked } = await play('dep-a', { review: ['finish'] }, { agent: new ClaudeAgent(client) });
+    expect(asked).toEqual([{ kind: 'review', because: 'no-proposal' }]);
+    expect(prompts).toHaveLength(2);
   });
 
   it('hands over with the reason when the model cannot be reached', async () => {

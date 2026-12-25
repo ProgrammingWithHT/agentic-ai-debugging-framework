@@ -17,6 +17,9 @@ export interface CheckerVerdict {
 
 export const failing = (report: CheckReport): TestRow[] => report.tests.filter((row) => row.status !== 'pass');
 export const passing = (report: CheckReport): TestRow[] => report.tests.filter((row) => row.status === 'pass');
+/** "2 of 3 checks pass", "0 of 1 check passes" */
+export const passCount = (passed: number, total: number, word = 'check'): string =>
+  `${passed} of ${total} ${word}${total === 1 ? ' passes' : 's pass'}`;
 export const isGreen = (report: CheckReport): boolean => !failing(report).length && !report.syntax.length;
 
 /** One line per distinct failure, so that two reports can be compared. */
