@@ -1,0 +1,7 @@
+{
+  "title": "Classifier crashes on the first batch",
+  "category": "tensor",
+  "set": 2,
+  "issue": "Training stops on the very first batch with a shape error. I changed the hidden size to 64 in the config yesterday.",
+  "libs": ["torchlite"]
+}

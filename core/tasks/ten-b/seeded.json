@@ -1,0 +1,9 @@
+{
+  "kind": "deep",
+  "title": "Pad the second convolution",
+  "diagnosis": "The feature map is 3x3 after pooling, but fc1 was sized for 4x4.",
+  "rationale": "With padding of 1 the second convolution keeps its 8x8 size, so pooling gives the 4x4 map that fc1 expects.",
+  "edits": [
+    { "path": "vision/net.py", "find": "nn.Conv2d(4, 8, kernel_size=3)", "replace": "nn.Conv2d(4, 8, kernel_size=3, padding=1)" }
+  ]
+}

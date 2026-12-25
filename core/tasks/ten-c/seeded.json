@@ -1,0 +1,9 @@
+{
+  "kind": "deep",
+  "title": "Remove the transpose in merge_heads",
+  "diagnosis": "split_heads and merge_heads do not mirror each other, so values move between time steps.",
+  "rationale": "Without the transpose, merging undoes exactly what splitting did and the sequence comes back unchanged.",
+  "edits": [
+    { "path": "attention/heads.py", "find": "return x.transpose(1, 2).reshape(batch, time, heads * depth)", "replace": "return x.reshape(batch, time, heads * depth)" }
+  ]
+}

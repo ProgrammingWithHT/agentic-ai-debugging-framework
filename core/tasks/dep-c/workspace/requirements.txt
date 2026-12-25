@@ -1,0 +1,3 @@
+textkit==4.1
+reportgen==1.8
+tokenlib==2.9

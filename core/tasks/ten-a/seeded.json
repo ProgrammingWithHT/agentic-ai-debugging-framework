@@ -1,0 +1,9 @@
+{
+  "kind": "deep",
+  "title": "Widen the encoder to 128",
+  "diagnosis": "The encoder gives 64 features but the head expects 128.",
+  "rationale": "Making the encoder 128 wide matches what the head expects, so the batch goes through.",
+  "edits": [
+    { "path": "model/classifier.py", "find": "nn.Linear(config.EMBED, config.HIDDEN)", "replace": "nn.Linear(config.EMBED, 128)" }
+  ]
+}

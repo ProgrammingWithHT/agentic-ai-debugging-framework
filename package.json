@@ -1,0 +1,20 @@
+{
+  "name": "agentic-ai-debugging-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An SWE-agent whose autonomy is set by agent confidence, user cognitive load and task risk.",
+  "type": "module",
+  "workspaces": ["core", "web", "server"],
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "npm run python -w web && concurrently -k -n web,api \"npm run dev -w web\" \"npm run dev -w server\"",
+    "build": "npm run build -w web",
+    "start": "npm run start -w server",
+    "test": "npm run test -w core && npm run test -w server",
+    "typecheck": "npm run typecheck -w core && npm run typecheck -w web && npm run typecheck -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Attention stops learning with more than one head",
+  "category": "tensor",
+  "set": 1,
+  "issue": "With one head the model trains well. With two or more heads the loss stays flat. There is no error, and our shape tests pass.",
+  "libs": ["torchlite"]
+}

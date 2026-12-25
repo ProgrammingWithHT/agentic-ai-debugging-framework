@@ -1,0 +1,7 @@
+{
+  "title": "Log parser does not compile",
+  "category": "syntax",
+  "set": 3,
+  "issue": "Someone tidied up the pattern in logs/parser.py and now nothing that imports it runs.",
+  "libs": []
+}

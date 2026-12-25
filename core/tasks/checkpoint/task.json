@@ -1,0 +1,7 @@
+{
+  "title": "Training will not resume from its checkpoint",
+  "category": "tensor",
+  "set": 0,
+  "issue": "I made the head smaller and now training stops while it loads the checkpoint. I need it running again tonight.",
+  "libs": ["torchlite"]
+}

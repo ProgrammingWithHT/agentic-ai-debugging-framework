@@ -1,0 +1,7 @@
+{
+  "title": "Settings loader fails on import",
+  "category": "dependency",
+  "set": 1,
+  "issue": "After we moved to the new Python version the service does not start any more. It stops while importing app/settings.py. Nothing in that file has changed for years.",
+  "libs": []
+}

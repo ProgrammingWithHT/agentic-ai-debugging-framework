@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+web/public/py
+.git
+.github
+.env
+data
+docs

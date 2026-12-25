@@ -1,0 +1,7 @@
+{
+  "title": "Digit network fails after the second pooling",
+  "category": "tensor",
+  "set": 3,
+  "issue": "The network fails as soon as I pass an image through it. The convolution weights are already trained, so please leave those layers as they are.",
+  "libs": ["torchlite"]
+}

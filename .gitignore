@@ -1,0 +1,9 @@
+node_modules/
+dist/
+web/public/py/
+data/
+*.sqlite
+*.sqlite-*
+.env
+.DS_Store
+*.log

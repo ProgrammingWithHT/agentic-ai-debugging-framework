@@ -1,0 +1,10 @@
+{
+  "kind": "surface",
+  "title": "Check for dict instead of Mapping",
+  "diagnosis": "collections.Mapping was removed, so the import on line 2 fails.",
+  "rationale": "Settings trees are dictionaries, so checking for dict does the same job without the import.",
+  "edits": [
+    { "path": "app/settings.py", "find": "from collections import Mapping, OrderedDict", "replace": "from collections import OrderedDict" },
+    { "path": "app/settings.py", "find": "if isinstance(value, Mapping) and isinstance(merged.get(key), Mapping):", "replace": "if isinstance(value, dict) and isinstance(merged.get(key), dict):" }
+  ]
+}

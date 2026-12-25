@@ -1,0 +1,140 @@
+/* Colours are taken from the framework figure: navy bars and lines, and one colour per
+   job: blue for confidence, green for load, amber for risk, purple for policy, red for stop. */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#ffffff, #0e1824);
+  --wash: light-dark(#f4f8fc, #142233);
+  --raise: light-dark(#ffffff, #182a3d);
+  --ink: light-dark(#14273b, #e7eef6);
+  --soft: light-dark(#4d6074, #a8b9ca);
+  --line: light-dark(#cfdbe7, #2b3f54);
+  --navy: light-dark(#1d3f62, #2c5c8b);
+  --edge: light-dark(#1d3f62, #7f9ebd);
+  --focus: light-dark(#0b63c4, #8cc4f0);
+
+  --blue: light-dark(#2368a5, #8cc4f0);
+  --blue-fill: light-dark(#e8f5fd, #12304a);
+  --blue-line: light-dark(#3e7bb2, #4d8fc9);
+  --blue-solid: light-dark(#2368a5, #2f73b0);
+  --green: light-dark(#187a4c, #7dd8a9);
+  --green-fill: light-dark(#ebfaef, #10382a);
+  --green-line: light-dark(#31a672, #379a70);
+  --green-solid: light-dark(#1b8252, #1f8556);
+  --amber: light-dark(#8f5008, #f3bb75);
+  --amber-fill: light-dark(#fef2da, #3d2c11);
+  --amber-line: light-dark(#e6973b, #b97a2c);
+  --amber-solid: light-dark(#a85f0c, #a8671c);
+  --purple: light-dark(#6a4796, #c9b0ec);
+  --purple-fill: light-dark(#f3ebf9, #2d2143);
+  --purple-line: light-dark(#8c6bb0, #8463b3);
+  --purple-solid: light-dark(#6f4c98, #7852aa);
+  --red: light-dark(#b02a30, #ffa3a6);
+  --red-fill: light-dark(#ffeaec, #451d22);
+  --red-line: light-dark(#ce4648, #cc5458);
+  --red-solid: light-dark(#c2363b, #bb3d42);
+  --yellow: light-dark(#735a04, #ecd27a);
+  --yellow-fill: light-dark(#fef8d4, #38310f);
+  --yellow-line: light-dark(#d7bd55, #a08a33);
+
+  --text: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --code: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --radius: 7px;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 15.5px/1.5 var(--text);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3, h4 { line-height: 1.2; font-weight: 680; text-wrap: balance; }
+h1 { font-size: 27px; letter-spacing: -0.012em; }
+h2 { font-size: 20px; letter-spacing: -0.006em; }
+h3 { font-size: 16.5px; }
+p { text-wrap: pretty; }
+strong, b { font-weight: 680; }
+small { font-size: 13px; }
+a { color: var(--blue); text-underline-offset: 2px; }
+code, pre, .code { font-family: var(--code); font-size: 13px; font-variant-ligatures: none; }
+code { overflow-wrap: anywhere; }
+output { font-variant-numeric: tabular-nums; }
+
+button, select, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.5; }
+:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raise);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+.button:hover:not(:disabled) { border-color: var(--edge); }
+.button svg { width: 17px; height: 17px; flex: none; }
+.button.is-main { background: var(--main, var(--navy)); border-color: var(--main, var(--navy)); color: #fff; }
+.button.is-main:hover:not(:disabled) { filter: brightness(1.1); }
+.button.is-small { min-height: 34px; padding: 5px 12px; font-size: 14.5px; }
+.link {
+  border: 0;
+  padding: 4px 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.link:hover { text-decoration-thickness: 2.5px; }
+
+select, input:not([type='range'], [type='checkbox'], [type='radio']), textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 11px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raise);
+}
+select { cursor: pointer; text-overflow: ellipsis; }
+input[type='range'] { width: 100%; height: 30px; margin: 0; accent-color: var(--blue-solid); cursor: pointer; }
+label, .label { font-size: 14px; font-weight: 600; }
+.field { display: grid; gap: 5px; }
+.hint { color: var(--soft); font-size: 14px; }
+
+.switch { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; cursor: pointer; }
+.switch input { appearance: none; flex: none; position: relative; width: 38px; height: 22px; margin: 1px 0 0; border-radius: 11px; background: light-dark(#a9b9c9, #41586f); cursor: pointer; transition: background 0.15s; }
+.switch input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: translate 0.15s; }
+.switch input:checked { background: var(--green-solid); }
+.switch input:checked::after { translate: 16px; }
+.switch strong { display: block; font-size: 14.5px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.scroll { overflow-x: auto; }
+.stack { display: grid; gap: 14px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+.tone-blue { --tone: var(--blue); --fill: var(--blue-fill); --edge-tone: var(--blue-line); --main: var(--blue-solid); }
+.tone-green { --tone: var(--green); --fill: var(--green-fill); --edge-tone: var(--green-line); --main: var(--green-solid); }
+.tone-amber { --tone: var(--amber); --fill: var(--amber-fill); --edge-tone: var(--amber-line); --main: var(--amber-solid); }
+.tone-purple { --tone: var(--purple); --fill: var(--purple-fill); --edge-tone: var(--purple-line); --main: var(--purple-solid); }
+.tone-red { --tone: var(--red); --fill: var(--red-fill); --edge-tone: var(--red-line); --main: var(--red-solid); }
+.tone-navy { --tone: var(--ink); --fill: var(--wash); --edge-tone: var(--line); --main: var(--navy); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

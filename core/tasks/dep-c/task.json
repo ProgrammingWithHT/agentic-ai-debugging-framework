@@ -1,0 +1,7 @@
+{
+  "title": "Service refuses to start: package conflict",
+  "category": "dependency",
+  "set": 3,
+  "issue": "Since textkit was upgraded to 4.1 the report service stops at start-up and complains about tokenlib. We need textkit 4.1 and reportgen 1.8 for the release.",
+  "libs": []
+}

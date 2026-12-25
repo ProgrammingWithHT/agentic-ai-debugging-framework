@@ -1,0 +1,7 @@
+{
+  "title": "Smoothed chart starts too late",
+  "category": "syntax",
+  "set": 2,
+  "issue": "The smoothed line on the sensor chart is missing its first points. With a window of 7 the whole first week is gone. All our tests pass, so I have no failing test to show you.",
+  "libs": []
+}

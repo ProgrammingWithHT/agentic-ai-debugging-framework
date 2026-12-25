@@ -1,0 +1,21 @@
+{
+  "name": "@aadf/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./sandbox": "./src/sandbox/pyodide.ts",
+    "./claude": "./src/agent/claudeAgent.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "pyodide": "314.0.8",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

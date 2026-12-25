@@ -1,0 +1,9 @@
+{
+  "kind": "surface",
+  "title": "Compare versions as text",
+  "diagnosis": "distutils is no longer part of Python, so the import on line 2 fails.",
+  "rationale": "Version strings already sort in order, so the class is not needed.",
+  "edits": [
+    { "path": "release/checker.py", "find": "from distutils.version import LooseVersion", "replace": "LooseVersion = str" }
+  ]
+}

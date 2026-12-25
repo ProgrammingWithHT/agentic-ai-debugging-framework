@@ -1,0 +1,7 @@
+{
+  "title": "Release checker cannot find distutils",
+  "category": "dependency",
+  "set": 2,
+  "issue": "The nightly job that checks for new releases crashes at start-up with ModuleNotFoundError. We did not remove anything ourselves. The packaging library is installed, in case that helps.",
+  "libs": []
+}

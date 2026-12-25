@@ -1,0 +1,9 @@
+{
+  "kind": "surface",
+  "title": "Pin tokenlib to the newest version, 3.6",
+  "diagnosis": "textkit 4.1 needs tokenlib 3 or later, but requirements.txt pins 2.9.",
+  "rationale": "Moving to the newest tokenlib gives textkit the version it needs.",
+  "edits": [
+    { "path": "requirements.txt", "find": "tokenlib==2.9", "replace": "tokenlib==3.6" }
+  ]
+}

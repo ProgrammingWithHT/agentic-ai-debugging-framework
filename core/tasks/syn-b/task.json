@@ -1,0 +1,7 @@
+{
+  "title": "Invoice export has old Python 2 code",
+  "category": "syntax",
+  "set": 1,
+  "issue": "The invoice export was copied from an old project and does not run. It has to skip amounts it cannot read, not crash on them.",
+  "libs": []
+}
